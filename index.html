@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EditTrace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#a43a20;--t:#ffe9e0;--glow:#ffb695">
+  <header>
+    <nav><b><i>≋</i>EditTrace</b><span>SPEECH & LANGUAGE</span></nav>
+    <h1>Measure transcript accuracy</h1>
+    <p>Align a transcript with a reference, inspect each edit and calculate the word error rate.</p>
+  </header>
+  <main>
+    <aside><h2>Text comparison</h2>
+<label>Reference<textarea id="reference" maxlength="12000" rows="5"></textarea></label>
+<label>Transcript<textarea id="transcript" maxlength="12000" rows="5"></textarea></label>
+<label><input type="checkbox" id="case" checked> Ignore letter case</label>
+<label><input type="checkbox" id="punct" checked> Ignore punctuation</label>
+<small>Up to 400 words per text. Blank transcripts are allowed.</small>
+<button id="go" class="primary">Align words →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<h2>Error breakdown</h2>
+<div id="breakdown"></div>
+<div class="row"><h2>Aligned words</h2><button id="filter">Errors only</button></div>
+<small>Reference above · Transcript below · Tap a pair to inspect it</small>
+<div id="alignment"></div>
+<article id="explain"></article>
+<details><summary>Inspect distance matrix</summary><p>Each cell shows the minimum edits between two prefixes. The highlighted cells trace the alignment. Showing up to 20 words per axis.</p><div class="scroll" id="matrix"></div></details>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 EditTrace</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
