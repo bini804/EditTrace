@@ -1,5 +1,7 @@
 # EditTrace
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Score a transcript against a reference and inspect the word pairs that account for its word error rate.
 
 ![EditTrace showing the missing word new, Friday replaced by Monday and an extra blue, yielding three edits over sixteen reference words](./preview.png)
@@ -25,3 +27,34 @@ Work and memory are O(mn) for positive word counts m and n. Each input accepts u
 ## Development
 
 Run `node --test test.cjs` with Node.js 20+. The tests check all edit categories and compare 930 short sequence pairs against independent recursive distance calculations. `engine.js` implements alignment. `app.js` manages the interface and exports.
+
+## Local walkthrough
+
+![Animated walkthrough of EditTrace showing edit counts with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/EditTrace.git
+cd EditTrace
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Transcript pair"] --> B["Word alignment"]
+    B --> C["Edit counts"]
+```
+
